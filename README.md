@@ -77,7 +77,7 @@ For the battery line, also run `pkg install termux-api` and install the Termux:A
 
 ## The Portal
 
-Type **`mx`** (or `mhelp`, or `matrix`) to open the full control center. Navigate with the arrow keys, number keys or `j`/`k`, press Enter to select and `q` to go back.
+Type **`mx`** (or `mhelp`, or `matrix`) to open the full control center. Every menu is numbered: type a number and press Enter. Type `0` (or `q`) to go back.
 
 ```
         ▄▄▄████████▄▄▄
@@ -93,15 +93,17 @@ Type **`mx`** (or `mhelp`, or `matrix`) to open the full control center. Navigat
  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   name MATRIX │ theme green │ rain on │ panel on
  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  ❯ Appearance
-    Startup
-    Tools
-    System info
-    Commands
-    Update
-    About
-    Uninstall
-    Exit
+  [1]  Appearance
+  [2]  Startup
+  [3]  Tools
+  [4]  System info
+  [5]  Commands
+  [6]  Update
+  [7]  About
+  [8]  Uninstall
+  [0]  Exit
+
+  Select an option (0-8) ❯
 ```
 
 | Menu | What you can do |

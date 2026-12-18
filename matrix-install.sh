@@ -273,43 +273,29 @@ mx_wait()  { printf '\n'; c $DM; printf '  press any key to continue...'; rs; re
 mx_flash() { printf '\n'; c 46; B; printf '  ✔ %s\n' "$1"; rs; sleep 0.9; }
 mx_warn()  { printf '\n'; c 203; B; printf '  ✘ %s\n' "$1"; rs; sleep 1.1; }
 
-# items in MX_ITEMS as "label|description" ; result in MX_SEL (-1 = back)
+# items in MX_ITEMS as "label|description" ; type a number + Enter ; result in MX_SEL (-1 = back/exit)
 mx_pick() {
-  local n=${#MX_ITEMS[@]} sel=${MX_START:-0} k r i lab des
-  tput civis 2>/dev/null
-  while :; do
-    for ((i=0;i<n;i++)); do
-      lab="${MX_ITEMS[$i]%%|*}"; des="${MX_ITEMS[$i]#*|}"
-      if [ $i -eq $sel ]; then
-        c $AC; B; printf '  ❯ '; printf '%b' "$lab"; rs
-      else
-        c 250; printf '    '; printf '%b' "$lab"; rs
-      fi
-      printf '\033[K\n'
-    done
-    printf '\033[K\n'; c $DM; printf '  %s' "${MX_ITEMS[$sel]#*|}"; rs; printf '\033[K\n'
-    printf '\033[K\n'; c 238; printf '  ↑↓ move   enter select   q back'; rs; printf '\033[K'
-    IFS= read -rsn1 k || { MX_SEL=-1; break; }
-    if [ "$k" = $'\e' ]; then
-      read -rsn2 -t 0.05 r
-      case "$r" in
-        '[A') sel=$(( (sel-1+n) % n )) ;;
-        '[B') sel=$(( (sel+1) % n )) ;;
-        '') MX_SEL=-1; break ;;
-      esac
-    else
-      case "$k" in
-        k) sel=$(( (sel-1+n) % n )) ;;
-        j) sel=$(( (sel+1) % n )) ;;
-        q|Q) MX_SEL=-1; break ;;
-        '') MX_SEL=$sel; break ;;
-        [0-9]) if [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; then MX_SEL=$((k-1)); break; fi
-               if [ "$k" -eq 0 ]; then MX_SEL=-1; break; fi ;;
-      esac
-    fi
-    printf '\033[%dA\r' $((n+3))
+  local n=${#MX_ITEMS[@]} i lab des vis pad ans z="${MX_ZERO:-Back}"
+  for ((i=0;i<n;i++)); do
+    lab="${MX_ITEMS[$i]%%|*}"; des="${MX_ITEMS[$i]#*|}"
+    c $DM; printf '  ['; c $AC; B; printf '%d' $((i+1)); rs; c $DM; printf ']  '; rs
+    c 255; B; printf '%b' "$lab"; rs; printf '\n'
+    c 244; printf '       %s\n' "$des"; rs
   done
-  printf '\n'; tput cnorm 2>/dev/null
+  printf '\n'; c $DM; printf '  ['; c 203; B; printf '0'; rs; c $DM; printf ']  '; rs; c 250; printf '%s\n\n' "$z"; rs
+  while :; do
+    tput cnorm 2>/dev/null
+    c $LB; printf '  Select an option'; c $DM; printf ' (0-%d)' "$n"; c $AC; B; printf ' ❯ '; rs
+    IFS= read -r ans || { MX_SEL=-1; break; }
+    ans="${ans//[[:space:]]/}"
+    case "$ans" in
+      0|q|Q|b|B) MX_SEL=-1; break ;;
+      ''|*[!0-9]*) c 203; printf '  ✘ Type a number from 0 to %d\n' "$n"; rs ;;
+      *) if [ "$ans" -ge 1 ] && [ "$ans" -le "$n" ]; then MX_SEL=$((ans-1)); break; fi
+         c 203; printf '  ✘ Type a number from 0 to %d\n' "$n"; rs ;;
+    esac
+  done
+  MX_ZERO="Back"
 }
 
 mx_swatch() { # theme name -> colored blocks
@@ -471,8 +457,8 @@ mx_portal() {
       "Update|Fetch the latest version from GitHub"
       "About|Version and repository"
       "Uninstall|Remove MATRIX Header from Termux"
-      "Exit|Close the portal")
-    MX_START=${MX_LAST:-0}; mx_pick
+      )
+    MX_ZERO="Exit"; mx_pick
     [ $MX_SEL -lt 0 ] && break
     MX_LAST=$MX_SEL
     case $MX_SEL in
