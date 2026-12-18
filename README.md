@@ -53,6 +53,7 @@ In a real terminal every line has its own color, the logo is a dark-to-bright gr
 | Security row | Optional Tailscale, ADB and Frida status for reverse-engineering setups. |
 | Smart prompt | Current folder, git branch, and a green or red status for the last command. |
 | 5 themes | green, red, blue, purple, gold. |
+| Control portal | Full interactive menu with emblem, theme swatches, backup, update and uninstall. |
 | Fast and clean | Plain bash. No oh-my-zsh, no shell change, easy uninstall. |
 
 ## Install
@@ -74,6 +75,46 @@ exec bash
 
 For the battery line, also run `pkg install termux-api` and install the Termux:API app. Without it the script tries the system battery file and skips the line if unreadable.
 
+## The Portal
+
+Type **`mx`** (or `mhelp`, or `matrix`) to open the full control center. Navigate with the arrow keys, number keys or `j`/`k`, press Enter to select and `q` to go back.
+
+```
+        ▄▄▄████████▄▄▄
+      ▄██▀▀▀      ▀▀▀██▄
+     ██▀  ██▄      ▄██  ▀██
+     ██   ██ ▀█▄▄█▀ ██   ██
+     ██   ██   ▀▀   ██   ██
+      ██▄ ▀▀        ▀▀ ▄██
+       ▀██▄▄        ▄▄██▀
+          ▀▀██▄▄▄▄██▀▀
+             ▀▀██▀▀
+   ◢◤ M A T R I X   P O R T A L ◥◣  v1.1
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  name MATRIX │ theme green │ rain on │ panel on
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ❯ Appearance
+    Startup
+    Tools
+    System info
+    Commands
+    Update
+    About
+    Uninstall
+    Exit
+```
+
+| Menu | What you can do |
+|---|---|
+| Appearance | Change the header name, pick a color theme with swatches, choose the logo font |
+| Startup | Toggle the rain intro, the info panel and the security row |
+| Tools | Replay the intro, preview the banner, back up, restore or reset settings |
+| System info | Live device, memory, storage and network details |
+| Commands | Quick reference for every command |
+| Update | Pull the latest version from GitHub and restart the shell |
+| About | Version, repo and config location |
+| Uninstall | Remove everything after typing UNINSTALL to confirm |
+
 ## Commands
 
 | Command | What it does |
@@ -84,7 +125,8 @@ For the battery line, also run `pkg install termux-api` and install the Termux:A
 | `mxrain` | Replay the intro |
 | `mxrainon` / `mxrainoff` | Enable or disable the intro |
 | `mxpanel 0\|1` | Hide or show the info panel |
-| `mxhelp` | List all commands |
+| `mx` / `mhelp` / `matrix` | Open the full portal |
+| `mxhelp` | Short command list |
 
 Settings are stored in `~/.matrix/config`:
 
